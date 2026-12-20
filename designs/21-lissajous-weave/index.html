@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lissajous Weave | Motion Loop 21</title>
+<style>
+@font-face{font-family:Display;src:url('../13-aizawa-attractor/fonts/oswald-latin-700-normal.woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Mono;src:url('../13-aizawa-attractor/fonts/jetbrains-mono-latin-400-normal.woff2');font-display:swap}
+*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;background:#05080b;overflow:hidden}body{display:grid;place-items:center;color:#eef9ff}
+main{position:absolute;top:50%;left:50%;width:1080px;height:1920px;overflow:hidden;transform:translate(-50%,-50%) scale(var(--scale,1));background:#050a10}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+header{position:absolute;top:134px;left:75px;right:75px;text-align:center}
+.kicker,.caption,footer{font:400 24px/1.4 Mono,monospace;letter-spacing:4px}
+.kicker{color:#9ab4c5}.kicker:before,.kicker:after{content:'';display:inline-block;width:46px;height:1px;background:#6a879b;margin:0 16px 6px}
+h1{font:700 108px/1.08 Display,'Arial Narrow',sans-serif;margin:25px 0 12px;letter-spacing:3px}
+h1 span{display:block;color:#86f9db;font-size:116px;text-shadow:0 0 34px #40c7ad66}
+.caption{color:#b2c9dc;font-size:22px;letter-spacing:2px}
+.axes{position:absolute;top:1330px;left:108px;right:108px;display:flex;justify-content:space-between;font:400 23px/1.3 Mono,monospace;color:#aec7d7;letter-spacing:2px}
+.axes span:before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;background:#70ffde;margin-right:12px}.axes span+span:before{background:#aed0ff}
+section{position:absolute;top:1420px;left:65px;right:65px;background:#0c1420;border:1px solid #2a4053;border-radius:23px;box-shadow:0 22px 60px #020407b3;overflow:hidden}
+.bar{height:69px;display:flex;align-items:center;padding:0 24px;gap:10px;background:#121e2b;border-bottom:1px solid #2a4053;font:400 24px Mono,monospace;color:#bbd4e4}
+.bar b{width:13px;height:13px;background:#fd9e91;border-radius:50%;display:inline-block}.bar b:nth-child(2){background:#efcb76}.bar b:nth-child(3){background:#77dfb8}.bar span{margin-left:17px}
+pre{font:400 31px/1.55 Mono,monospace;margin:20px 0 25px}.line{position:relative;display:block;padding:0 24px;border-left:3px solid transparent}.line.active{background:#1e3b43;border-color:#85fad7}.num{color:#90adbf;margin-right:20px}.kw{color:#acbefa}.fn{color:#94f5d8}.v{color:#f2ce90}
+footer{position:absolute;bottom:99px;left:65px;right:65px;display:flex;justify-content:space-between;color:#99b4c7;font-size:19px}
+</style>
+</head>
+<body>
+<main aria-label="Lissajous Weave, a mathematical motion loop">
+<canvas id="stage" width="1080" height="1920" aria-hidden="true"></canvas>
+<header><div class="kicker">MOTION LOOP 21</div><h1>LISSAJOUS<span>WEAVE</span></h1><p class="caption">TWO WAVES. ONE CLOSED CURVE.</p></header>
+<div class="axes"><span>X · 3 OSCILLATIONS</span><span>Y · 2 OSCILLATIONS</span></div>
+<section aria-label="Curve code"><div class="bar"><b></b><b></b><b></b><span>weave.js</span></div><pre><code><span class="line"><span class="num">01</span><span class="kw">const</span> phase = t / <span class="v">10</span> * TAU;</span><span class="line"><span class="num">02</span>x = <span class="fn">sin</span>(<span class="v">3</span> * u + phase);</span><span class="line"><span class="num">03</span>y = <span class="fn">sin</span>(<span class="v">2</span> * u);</span><span class="line"><span class="num">04</span><span class="fn">trace</span>(x, y);</span></code></pre></section>
+<footer><span>GENERATIVE GEOMETRY</span><span>10 s / 30 fps</span></footer>
+</main>
+<script>
+'use strict';
+(() => {
+  const TAU = Math.PI * 2;
+  const W = 1080, H = 1920, CX = 540, CY = 930, RX = 339, RY = 307;
+  const stage = document.querySelector('#stage');
+  const ctx = stage.getContext('2d', { alpha: false });
+  const lines = [...document.querySelectorAll('.line')];
+  const still = document.createElement('canvas');
+  still.width = W; still.height = H;
+  const back = still.getContext('2d');
+  const glow = back.createRadialGradient(CX, CY, 20, CX, CY, 750);
+  glow.addColorStop(0, '#112f3b'); glow.addColorStop(.58, '#0a1c29'); glow.addColorStop(1, '#050a10');
+  back.fillStyle = glow; back.fillRect(0, 0, W, H);
+  back.strokeStyle = '#45738936'; back.lineWidth = 1;
+  for (let x = 148; x <= 932; x += 56) { back.beginPath(); back.moveTo(x + .5, 591); back.lineTo(x + .5, 1269); back.stroke(); }
+  for (let y = 594; y <= 1266; y += 56) { back.beginPath(); back.moveTo(148, y + .5); back.lineTo(932, y + .5); back.stroke(); }
+  back.setLineDash([7, 9]); back.strokeStyle = '#93b6ca65';
+  back.beginPath(); back.moveTo(144, CY); back.lineTo(936, CY); back.moveTo(CX, 584); back.lineTo(CX, 1276); back.stroke();
+  const palette = ctx.createLinearGradient(185, 1230, 900, 610);
+  palette.addColorStop(0, '#84a7ff'); palette.addColorStop(.55, '#73ffda'); palette.addColorStop(1, '#d1fff2');
+  function drawPath(phase) {
+    ctx.beginPath();
+    for (let i = 0; i <= 600; i++) {
+      const u = i * TAU / 600;
+      const x = CX + RX * Math.sin(3 * u + phase);
+      const y = CY + RY * Math.sin(2 * u);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+  }
+  function renderAt(t) {
+    const time = ((t % 10) + 10) % 10;
+    const phase = time * TAU / 10;
+    ctx.drawImage(still, 0, 0);
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    for (const offset of [-.13, .13]) {
+      drawPath(phase + offset); ctx.strokeStyle = '#72c6e54a'; ctx.lineWidth = 2; ctx.stroke();
+    }
+    drawPath(phase); ctx.strokeStyle = '#78f8d542'; ctx.lineWidth = 15; ctx.stroke();
+    ctx.strokeStyle = palette; ctx.lineWidth = 6; ctx.stroke();
+    const u = 3 * phase + .37;
+    const x = CX + RX * Math.sin(3 * u + phase), y = CY + RY * Math.sin(2 * u);
+    ctx.strokeStyle = '#c2ffe085'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(CX, y); ctx.lineTo(x, y); ctx.lineTo(x, CY); ctx.stroke();
+    for (const [r, color] of [[23, '#afffe145'], [12, '#9effd9'], [5, '#ffffff']]) {
+      ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
+    }
+    const active = Math.floor((time + 1.25) / 2.5) % lines.length;
+    lines.forEach((line, i) => line.classList.toggle('active', i === active));
+  }
+  function resize() {
+    document.querySelector('main').style.setProperty('--scale', Math.min(innerWidth / W, innerHeight / H));
+  }
+  window.addEventListener('resize', resize);
+  resize(); window.renderAt = renderAt;
+  document.fonts.ready.then(() => {
+    renderAt(0); window.__ready = true;
+    if (window.__RENDER_MODE || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let start;
+    function tick(now) { start ??= now; renderAt((now - start) / 1000); requestAnimationFrame(tick); }
+    requestAnimationFrame(tick);
+  });
+})();
+</script>
+</body>
+</html>
